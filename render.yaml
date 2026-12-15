@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ibvap-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: IBVAP_HOST
+        value: 0.0.0.0
+      - key: IBVAP_ALLOW_ORIGINS
+        value: https://<github-username>.github.io
+      - key: IBVAP_SECRET
+        generateValue: true
+      - key: IBVAP_ADMIN_USERNAME
+        value: admin
+      - key: IBVAP_ADMIN_PASSWORD
+        generateValue: true
